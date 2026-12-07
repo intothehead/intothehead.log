@@ -20,7 +20,9 @@ function getTagThumbnail(tags: string[]) {
 }
 
 export async function getPosts() {
-  const contentNames = fs.readdirSync("content");
+  const contentNames = fs
+    .readdirSync("content")
+    .filter((contentName) => contentName.endsWith(".mdx"));
   const posts: Post[] = [];
 
   for (const contentName of contentNames) {

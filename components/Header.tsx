@@ -18,6 +18,11 @@ export default function Header() {
               text="전체글"
               className={styles.Headerallposts}
             />
+            <RollingLink
+              href="/memos"
+              text="메모"
+              className={styles.Headerallposts}
+            />
             <Link href="/write" className={styles.Write} aria-label="글쓰기">
               <svg
                 width="20"

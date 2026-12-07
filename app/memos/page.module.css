@@ -1,0 +1,15 @@
+.Page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 20px 96px;
+}
+
+@media (max-width: 640px) {
+  .Page {
+    padding-top: 40px;
+    gap: 24px;
+  }
+}

@@ -1,0 +1,227 @@
+.Memo {
+  position: relative;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+  border-radius: 3px;
+  box-shadow: var(--memo-shadow);
+  color: var(--text-primary);
+  list-style: none;
+  transition:
+    top 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.Memo::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-top-left-radius: 4px;
+  background: linear-gradient(
+    to top left,
+    var(--bg-default) 50%,
+    var(--memo-fold) 50%
+  );
+  box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.08);
+  transition:
+    width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .Memo:hover {
+    top: -4px;
+    box-shadow: var(--memo-shadow-up);
+  }
+
+  .Memo:hover::after {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Memo,
+  .Memo::after {
+    transition: none;
+  }
+}
+
+.Memo::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 76px;
+  height: 22px;
+  border-radius: 2px;
+  background-color: var(--memo-tape);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.DeleteButton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--memo-muted);
+  opacity: 0.7;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.DeleteButton:hover,
+.DeleteButton:focus-visible,
+.DeleteButton[aria-expanded="true"] {
+  opacity: 1;
+  color: var(--accent-default);
+  background-color: var(--memo-tape);
+}
+
+.Confirm {
+  position: absolute;
+  top: 44px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background-color: var(--bg-surface);
+  box-shadow: var(--memo-shadow-up);
+  transform-origin: calc(100% - 14px) 0;
+}
+
+.Confirm::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 9px;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid var(--border-default);
+  border-left: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  transform: rotate(45deg);
+}
+
+.PasswordInput {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  background-color: var(--bg-default);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.PasswordInput:focus {
+  outline: none;
+  border-color: var(--accent-default);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
+}
+
+.ConfirmButton {
+  height: 34px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent-default);
+  color: var(--text-on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ConfirmButton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.Error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--accent-default);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.Date {
+  color: var(--memo-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.CardLink {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 22px 20px;
+  border-radius: 3px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.CardLink:focus-visible {
+  outline: 2px solid var(--accent-default);
+  outline-offset: 3px;
+}
+
+.Title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+  overflow-wrap: anywhere;
+}
+
+.Content {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.Tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--memo-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
